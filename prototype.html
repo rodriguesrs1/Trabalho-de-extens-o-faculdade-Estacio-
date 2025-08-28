@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protótipo do Aplicativo de Locação</title>
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .app-container {
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 375px; /* Standard mobile width */
+            max-width: 90%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 20px;
+        }
+        .screen-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+            color: #2C3E50;
+            margin-top: 20px;
+            font-size: 1.5em;
+        }
+        .mockup-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 15px;
+            margin-top: 15px;
+        }
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            background-color: #1ABC9C;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #16a085;
+        }
+        .btn-secondary {
+            background-color: #BDC3C7;
+        }
+        .btn-secondary:hover {
+            background-color: #95a5a6;
+        }
+        audio {
+            width: 100%;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h2 class="screen-title" id="screenTitle">Protótipo do Aplicativo</h2>
+        <img src="/home/ubuntu/mockup_login_register.png" alt="Login/Registro" class="mockup-image" id="mockupImage">
+        <audio id="audioPlayer" controls autoplay>
+            <source src="/home/ubuntu/login_register_audio.wav" type="audio/wav">
+            Seu navegador não suporta o elemento de áudio.
+        </audio>
+        <div class="controls">
+            <button class="btn" onclick="changeScreen('login')">Login/Registro</button>
+            <button class="btn" onclick="changeScreen('dashboard')">Dashboard</button>
+            <button class="btn" onclick="changeScreen('stock')">Estoque</button>
+            <button class="btn" onclick="changeScreen('appointments')">Agendamentos</button>
+            <button class="btn" onclick="changeScreen('budgets')">Orçamentos</button>
+        </div>
+    </div>
+
+    <script>
+        const screens = {
+            'login': {
+                image: '/home/ubuntu/mockup_login_register.png',
+                audio: '/home/ubuntu/login_register_audio.wav',
+                title: 'Login/Registro'
+            },
+            'dashboard': {
+                image: '/home/ubuntu/mockup_dashboard.png',
+                audio: '/home/ubuntu/dashboard_audio.wav',
+                title: 'Dashboard'
+            },
+            'stock': {
+                image: '/home/ubuntu/mockup_stock_management.png',
+                audio: '/home/ubuntu/stock_management_audio.wav',
+                title: 'Gestão de Estoque'
+            },
+            'appointments': {
+                image: '/home/ubuntu/mockup_appointments.png',
+                audio: '/home/ubuntu/appointments_audio.wav',
+                title: 'Agendamentos'
+            },
+            'budgets': {
+                image: '/home/ubuntu/mockup_budgets.png',
+                audio: '/home/ubuntu/budgets_audio.wav',
+                title: 'Orçamentos'
+            }
+        };
+
+        function changeScreen(screenName) {
+            const screen = screens[screenName];
+            document.getElementById('mockupImage').src = screen.image;
+            document.getElementById('screenTitle').innerText = screen.title;
+            const audioPlayer = document.getElementById('audioPlayer');
+            audioPlayer.src = screen.audio;
+            audioPlayer.play();
+        }
+    </script>
+</body>
+</html>
+
+
